@@ -1,5 +1,5 @@
 {
-  "name": "dsh-session-delete-menu",
+  "name": "dsh-session-delete",
   "version": "0.1.0",
   "description": "DeepSeek Harness plugin: permanently delete a session from its menu, through the harness's own deletion API.",
   "license": "MIT",

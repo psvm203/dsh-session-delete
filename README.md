@@ -1,4 +1,4 @@
-# dsh-session-delete-menu
+# dsh-session-delete
 
 DeepSeek Harness(DSH) 웹 UI에 **세션 영구 삭제**를 추가하는 플러그인입니다.
 DSH 0.4.x(0.4.0-rc.1 이상)용이며 0.4.0-rc.1에서 테스트했습니다.
@@ -11,7 +11,7 @@ DeepSeek과 무관한 비공식 커뮤니티 플러그인입니다.
 dsh plugin --profile web add github:psvm203/dsh-session-delete
 ```
 
-설치 후 `dsh web`을 다시 시작하세요. 제거는 `dsh plugin --profile web remove dsh-session-delete-menu`입니다.
+설치 후 `dsh web`을 다시 시작하세요. 제거는 `dsh plugin --profile web remove dsh-session-delete`입니다.
 
 ## 사용
 
@@ -47,7 +47,7 @@ dsh plugin --profile web add github:psvm203/dsh-session-delete
 1. 열려 있는 세션의 Agent 해제. 공개 API가 없어 Cordis 내부 필드 `fiber._disposables`에서 agent-loop의 teardown을 찾아 실행합니다. DSH 구조가 바뀌면 아무것도 지우지 않고 "사용 중" 오류로 거부됩니다.
 2. 투영 캐시와 검색 인덱스 정리.
 
-HTTP 경로 `POST /session-delete-menu/delete`는 로그인된 소유자만 호출할 수 있습니다.
+HTTP 경로 `POST /dsh-session-delete/delete`는 로그인된 소유자만 호출할 수 있습니다.
 
 테스트: `npm test`
 

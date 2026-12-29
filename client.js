@@ -3,15 +3,15 @@
  * confirmation dialog. Hand-written in the harness's module format; no build step.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-session-delete-menu',
+  id: 'dsh-session-delete',
   factory(require) {
     const { createElement: h, Fragment, useState, useSyncExternalStore } = require('react')
     const { Button, IconTrashOutlineRegular, Modal } = require('@deepseek-ai/dsh-client-ui-primitives/client')
 
-    const NS = 'sessionDeleteMenu'
+    const NS = 'dshSessionDelete'
     // Relative, so it also works behind a path-prefix proxy.
-    const ROUTE = 'session-delete-menu/delete'
-    const ICON = 'session-delete-menu.delete'
+    const ROUTE = 'dsh-session-delete/delete'
+    const ICON = 'dsh-session-delete.delete'
 
     const en = {
       'menu': 'Delete session…',
@@ -98,7 +98,7 @@ window.__ModuleLoader__.load({
     return {
       inject: ['contextMenus', 'locale', 'sessions', 'slots', 'uiWorkspace'],
       apply(ctx) {
-        ctx.effect(() => ctx.locale.register(NS, { en, zh }), 'session-delete-menu: dictionaries')
+        ctx.effect(() => ctx.locale.register(NS, { en, zh }), 'dsh-session-delete: dictionaries')
         const translate = ctx.locale.bind(NS)
         // The harness ships no Korean UI, so its locale never reads "ko"; follow the browser instead.
         const korean = /^ko\b/i.test(navigator.language)
@@ -171,14 +171,14 @@ window.__ModuleLoader__.load({
         ctx.slots.inject('contextMenu.icon', () =>
           ctx.slots.register({ name: 'contextMenu.icon', key: ICON }, IconTrashOutlineRegular))
         ctx.slots.inject('shell.overlay', () =>
-          ctx.slots.register({ name: 'shell.overlay', id: 'session-delete-menu', order: 50 }, DialogHost))
+          ctx.slots.register({ name: 'shell.overlay', id: 'dsh-session-delete', order: 50 }, DialogHost))
 
         // Not `displayTitle`: for an untitled session that is its project's name.
         const titleOf = sessionId => ctx.sessions.list.getSnapshot().byId?.[sessionId]?.title
         // "session" is the sidebar row; "sessionHeader" is the open conversation's own menu.
         for (const target of ['session', 'sessionHeader']) {
           ctx.effect(() => ctx.contextMenus.register({
-            id: 'session-delete-menu.delete',
+            id: 'dsh-session-delete.delete',
             target,
             order: 900,
             observe: () => [ctx.locale],
@@ -191,7 +191,7 @@ window.__ModuleLoader__.load({
               afterContent: true,
               run: () => setRequest({ sessionId, title: displayTitle || titleOf(sessionId) }),
             }],
-          }), `session-delete-menu: ${target} menu`)
+          }), `dsh-session-delete: ${target} menu`)
         }
       },
     }

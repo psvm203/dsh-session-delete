@@ -10,10 +10,10 @@
  * deleted session's projection cache and search index entries.
  */
 
-export const name = 'session-delete-menu'
+export const name = 'dsh-session-delete'
 export const inject = ['webServer', 'workspaceRegistry']
 
-export const ROUTE = '/session-delete-menu/delete'
+export const ROUTE = '/dsh-session-delete/delete'
 const MAX_BODY_BYTES = 4096
 /** Cordis's key for an effect's diagnostic metadata. */
 const EFFECT = Symbol.for('cordis.effect')
@@ -77,7 +77,7 @@ async function removeDerivedData(ctx, sessionIds) {
     try {
       await run()
     } catch (error) {
-      ctx.logger.warn(`session-delete-menu: cleaning the ${what} failed: ${String(error)}`)
+      ctx.logger.warn(`dsh-session-delete: cleaning the ${what} failed: ${String(error)}`)
     }
   }
   await attempt('projection cache', async () => {
@@ -110,11 +110,11 @@ export function apply(ctx) {
     deleting.add(sessionId)
     try {
       const deleted = await ctx.workspaceRegistry.deleteSession(sessionId)
-      ctx.logger.info(`session-delete-menu: deleted ${deleted.join(', ')}`)
+      ctx.logger.info(`dsh-session-delete: deleted ${deleted.join(', ')}`)
       send(res, 200, { deleted })
     } catch (error) {
       const [status, code] = FAILURES[error?.name] ?? [500, 'failed']
-      ctx.logger.warn(`session-delete-menu: deleting ${sessionId} failed: ${String(error)}`)
+      ctx.logger.warn(`dsh-session-delete: deleting ${sessionId} failed: ${String(error)}`)
       send(res, status, { code })
     } finally {
       deleting.delete(sessionId)
@@ -123,7 +123,7 @@ export function apply(ctx) {
 
   ctx.effect(
     () => ctx.webServer.register({ kind: 'exact', path: ROUTE, handler }),
-    'session-delete-menu: delete route',
+    'dsh-session-delete: delete route',
   )
 
   // Awaited by the registry before it takes the write locks. Root comes first.
